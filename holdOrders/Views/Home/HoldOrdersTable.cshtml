@@ -1,0 +1,89 @@
+﻿
+@model IEnumerable<holdOrders.Models.HoldOrders>
+
+@{
+    int index = 1;
+}
+
+<style>
+    main {
+        font-size: 8px
+    }
+
+    td {
+        border: 1px solid black;
+        padding: 2px;
+    }
+
+    table {
+        border-collapse: collapse;
+        font-size: 10px
+    }
+</style>
+
+<main>
+    @using (Html.BeginForm("HoldOrdersTable", "Home", FormMethod.Get))
+    {
+        <input type="text" name="orderId" placeholder="№ замовлення" value="@Request["orderId"]" />
+        <button type="submit">Фільтр</button>
+        <a href="@Url.Action("HoldOrdersTable", "Home")">
+            <button type="button">Скинути</button>
+        </a>
+    }
+
+    <form method="get" action="/Home/ExportToExcel">
+        <button type="submit">Вигрузити в Excel</button>
+    </form>
+    <table>
+        <tr style="font-weight:700; text-align:center ">
+            <td>№</td>
+            <td><div style="width: 60px">№ заказа</div></td>
+            <td><div style="width: 200px">Заказчик</div></td>
+            <td><div style="width: 50px">ID заказчика</div></td>
+            <td><div style="width: 50px">К-во</div></td>
+            <td><div style="width: 100px">Дата создания заказа</div></td>
+            <td><div style="width: 100px">Дата доставки заказчику</div></td>
+            <td><div style="width: 200px">Наименование продукции</div></td>
+            <td><div style="width: 50px">№ ТК CBS</div></td>
+            <td><div style="width: 50px">№ ревизии ТК</div></td>
+            <td><div style="width: 50px">№ ТК Аксесс</div></td>
+            <td><div style="width: 70px">№ клише</div></td>
+            <td><div style="width: 50px">Статус клише</div></td>
+            <td><div style="width: 70px">№ штанцформы</div></td>
+            <td><div style="width: 80px">Статус штанцформы</div></td>
+            <td><div style="width: 70px">№ доп.клише</div></td>
+            <td><div style="width: 50px">Статус доп.клише</div></td>
+            <td><div style="width: 80px">Экономист логин</div></td>
+            <td><div style="width: 150px">Экономист ФИО</div></td>
+        </tr>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@index</td>
+                <td>@order.OrderID</td>
+                <td>@order.Name</td>
+                <td>@order.CustID</td>
+                <td>@order.TotalItemsRequired</td>
+                <td>@order.DateEntered</td>
+                <td>@order.DueDate</td>
+                <td>@order.SpecID</td>
+                <td>@order.ProductLink</td>
+                <td>@order.RevisionNumber</td>
+                <td>@order.CADDrawingID</td>
+                <td>@order.Clishe</td>
+                <td>@order.ClisheStatus</td>
+                <td>@order.DieCut</td>
+                <td>@order.DieCutStatus</td>
+                <td>@order.BMC</td>
+                <td>@order.BMCStatus</td>
+                <td>@order.SalesCode</td>
+                <td>@order.RepName</td>
+            </tr>
+            index++;
+        }
+
+
+
+    </table>
+
+</main>

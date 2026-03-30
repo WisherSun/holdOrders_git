@@ -1,0 +1,18 @@
+# Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+
+# Database
+*.mdf
+*.ldf
+*.db
+
+# Secrets / локальні налаштування
+appsettings.Development.json
+
+# Optional: EF migrations snapshot (якщо використовуєте)
+Migrations/*.Designer.cs
